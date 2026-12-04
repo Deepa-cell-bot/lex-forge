@@ -1,4 +1,6 @@
 import type { Clause, Corpus, Feature, LegalDocument } from "./types";
+import { clauseSchema, documentSchema } from "./types";
+import { verifyClause } from "./verifier";
 
 /* FICTIONAL DEMONSTRATION DATA — Demoland and Testonia do not exist. No real law is quoted. */
 
@@ -49,6 +51,27 @@ export const sampleClauses: Clause[] = [
 ];
 
 export const sampleCorpus: Corpus = { documents: sampleDocuments, clauses: sampleClauses };
+
+/** Validate a fresh copy before publishing it to the shared workspace. */
+export function loadSampleCorpus(source: Corpus = sampleCorpus): Corpus {
+  const corpus: Corpus = {
+    documents: source.documents.map((document) => {
+      const result = documentSchema.safeParse(document);
+      if (!result.success) throw new Error(`Document ${document.id}: ${result.error.issues.map((issue) => issue.message).join("; ")}`);
+      return result.data;
+    }),
+    clauses: source.clauses.map((clause) => {
+      const result = clauseSchema.safeParse(clause);
+      if (!result.success) throw new Error(`Clause ${clause.id}: ${result.error.issues.map((issue) => issue.message).join("; ")}`);
+      return result.data;
+    }),
+  };
+  for (const clause of corpus.clauses) {
+    const check = verifyClause(corpus, clause.id);
+    if (!check.ok) throw new Error(`Clause ${clause.id}: ${check.reason}`);
+  }
+  return corpus;
+}
 
 export const demoScenario: Feature = {
   description: "FICTIONAL DEMONSTRATION: A payments service stores Demoland user records locally while granting the Testonia Audit Office cross-border access. An erasure request occurs during retention, and a breach occurs during a law enforcement hold.",

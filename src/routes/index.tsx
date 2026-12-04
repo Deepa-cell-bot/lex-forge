@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { NoCorpus, PageHeader } from "@/components/lexforge/Notices";
 import { Button } from "@/components/ui/button";
+import { SampleLoadFeedback } from "@/components/lexforge/SampleLoadFeedback";
 import { useLexForge } from "@/lib/lexforge/store";
 
 export const Route = createFileRoute("/")({
@@ -40,6 +41,7 @@ function CommandCenter() {
         <Button onClick={resetSample} disabled={!hydrated}>Load sample data</Button>
         <span className="text-sm text-warning">FICTIONAL: Demoland &amp; Testonia</span>
       </div>
+      <SampleLoadFeedback />
       {!hydrated ? <p role="status" className="text-sm text-muted-foreground">Loading saved workspace…</p> : null}
       {corpus.clauses.length === 0 ? (
         <NoCorpus />

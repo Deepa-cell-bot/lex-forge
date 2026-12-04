@@ -4,6 +4,7 @@ import { FictionalLabel, NoCorpus, PageHeader } from "@/components/lexforge/Noti
 import { StatusBadge } from "@/components/lexforge/StatusBadge";
 import { TagClauseForm } from "@/components/lexforge/TagClauseForm";
 import { Button } from "@/components/ui/button";
+import { SampleLoadFeedback } from "@/components/lexforge/SampleLoadFeedback";
 import { useLexForge } from "@/lib/lexforge/store";
 import { verifyClause } from "@/lib/lexforge/verifier";
 
@@ -32,10 +33,7 @@ function CorpusPage() {
         <span className="text-sm text-warning">FICTIONAL: Demoland &amp; Testonia</span>
         <Button variant="outline" onClick={clearCorpus}>Clear corpus</Button>
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <AddDocumentForm />
-        <TagClauseForm />
-      </div>
+      <SampleLoadFeedback />
       <section className="mt-10">
         <h2 className="mb-3 text-lg font-semibold">Documents ({corpus.documents.length})</h2>
         {corpus.documents.length === 0 ? <NoCorpus /> : (
@@ -80,6 +78,10 @@ function CorpusPage() {
           </div>
         )}
       </section>
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <AddDocumentForm />
+        <TagClauseForm />
+      </div>
     </>
   );
 }

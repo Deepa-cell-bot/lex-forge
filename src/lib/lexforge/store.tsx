@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { z } from "zod";
 import type { AmendmentRecord } from "./amendment";
 import { runPipeline, type AnalysisResult } from "./pipeline";
-import { sampleCorpus } from "./sample-corpus";
+import { loadSampleCorpus, sampleCorpus } from "./sample-corpus";
 import { clauseSchema, documentSchema, featureSchema, type Corpus, type Feature } from "./types";
 
 export const defaultFeature: Feature = {
@@ -25,6 +25,8 @@ interface Store {
   feature: Feature | null;
   analysis: AnalysisResult | null;
   amendments: AmendmentRecord[];
+  sampleFeedback: { status: "success" | "error"; message: string } | null;
+  storageError: string | null;
   setCorpus: (c: Corpus) => void;
   setFeature: (f: Feature) => void;
   addAmendment: (c: Corpus, r: AmendmentRecord) => void;
@@ -40,6 +42,8 @@ export function LexForgeProvider({ children }: { children: ReactNode }) {
   const [corpus, setCorpus] = useState<Corpus>(sampleCorpus);
   const [feature, setFeature] = useState<Feature | null>(defaultFeature);
   const [amendments, setAmendments] = useState<AmendmentRecord[]>([]);
+  const [sampleFeedback, setSampleFeedback] = useState<Store["sampleFeedback"]>(null);
+  const [storageError, setStorageError] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -59,7 +63,13 @@ export function LexForgeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem(KEY, JSON.stringify({ corpus, feature, amendments }));
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ corpus, feature, amendments }));
+      setStorageError(null);
+    } catch {
+      setStorageError("Browser storage is unavailable or full. Your corpus is available while switching pages, but cannot be saved after a reload. Allow browser storage or free space to save it.");
+    }
   }, [hydrated, corpus, feature, amendments]);
 
   const analysis = useMemo(
@@ -68,11 +78,21 @@ export function LexForgeProvider({ children }: { children: ReactNode }) {
   );
 
   const value: Store = {
-    hydrated, corpus, feature, analysis, amendments,
+    hydrated, corpus, feature, analysis, amendments, sampleFeedback, storageError,
     setCorpus, setFeature,
     addAmendment: (c, r) => { setCorpus(c); setAmendments((a) => [r, ...a]); },
-    resetSample: () => { setCorpus(sampleCorpus); setFeature(defaultFeature); setAmendments([]); },
-    clearCorpus: () => { setCorpus({ documents: [], clauses: [] }); setAmendments([]); },
+    resetSample: () => {
+      try {
+        const nextCorpus = loadSampleCorpus();
+        setCorpus(nextCorpus);
+        setFeature(defaultFeature);
+        setAmendments([]);
+        setSampleFeedback({ status: "success", message: `Loaded FICTIONAL Demoland and Testonia: ${nextCorpus.documents.length} documents and ${nextCorpus.clauses.length} clauses. All sample clauses passed validation and exact-quote verification.` });
+      } catch (error) {
+        setSampleFeedback({ status: "error", message: `Sample data could not be loaded. ${error instanceof Error ? error.message : "Validation failed."} Your current corpus was not changed.` });
+      }
+    },
+    clearCorpus: () => { setCorpus({ documents: [], clauses: [] }); setAmendments([]); setSampleFeedback(null); },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

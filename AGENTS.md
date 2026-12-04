@@ -35,3 +35,4 @@ use the editor.
 - Every quote must pass verifyClause (exact substring + existing id) before it supports a finding — no fabricated citations.
 - Architecture drafts come from fixed templates; conflicts touching a mandatory right never get a workaround — rights must not be weakened.
 - Keep the fictional demo feature beside the sample corpus and load it into the Analyze draft without running analysis; this keeps demo inputs testable and preserves explicit submission.
+- Sample loading validates fresh corpus data and exact quotes before updating the root LexForgeProvider; feedback is shared and storage failures must not discard in-memory state or crash navigation.
