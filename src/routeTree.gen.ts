@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AmendmentsRouteImport } from './routes/amendments'
+import { Route as AnalyzeRouteImport } from './routes/analyze'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as CorpusRouteImport } from './routes/corpus'
+import { Route as MatrixRouteImport } from './routes/matrix'
+import { Route as RightsRouteImport } from './routes/rights'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmendmentsRoute = AmendmentsRouteImport.update({
+  id: '/amendments',
+  path: '/amendments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyzeRoute = AnalyzeRouteImport.update({
+  id: '/analyze',
+  path: '/analyze',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorpusRoute = CorpusRouteImport.update({
+  id: '/corpus',
+  path: '/corpus',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatrixRoute = MatrixRouteImport.update({
+  id: '/matrix',
+  path: '/matrix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RightsRoute = RightsRouteImport.update({
+  id: '/rights',
+  path: '/rights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/amendments': typeof AmendmentsRoute
+  '/analyze': typeof AnalyzeRoute
+  '/architecture': typeof ArchitectureRoute
+  '/corpus': typeof CorpusRoute
+  '/matrix': typeof MatrixRoute
+  '/rights': typeof RightsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/amendments': typeof AmendmentsRoute
+  '/analyze': typeof AnalyzeRoute
+  '/architecture': typeof ArchitectureRoute
+  '/corpus': typeof CorpusRoute
+  '/matrix': typeof MatrixRoute
+  '/rights': typeof RightsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/amendments': typeof AmendmentsRoute
+  '/analyze': typeof AnalyzeRoute
+  '/architecture': typeof ArchitectureRoute
+  '/corpus': typeof CorpusRoute
+  '/matrix': typeof MatrixRoute
+  '/rights': typeof RightsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/amendments'
+    | '/analyze'
+    | '/architecture'
+    | '/corpus'
+    | '/matrix'
+    | '/rights'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/amendments'
+    | '/analyze'
+    | '/architecture'
+    | '/corpus'
+    | '/matrix'
+    | '/rights'
+  id:
+    | '__root__'
+    | '/'
+    | '/amendments'
+    | '/analyze'
+    | '/architecture'
+    | '/corpus'
+    | '/matrix'
+    | '/rights'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AmendmentsRoute: typeof AmendmentsRoute
+  AnalyzeRoute: typeof AnalyzeRoute
+  ArchitectureRoute: typeof ArchitectureRoute
+  CorpusRoute: typeof CorpusRoute
+  MatrixRoute: typeof MatrixRoute
+  RightsRoute: typeof RightsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/amendments': {
+      id: '/amendments'
+      path: '/amendments'
+      fullPath: '/amendments'
+      preLoaderRoute: typeof AmendmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyze': {
+      id: '/analyze'
+      path: '/analyze'
+      fullPath: '/analyze'
+      preLoaderRoute: typeof AnalyzeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corpus': {
+      id: '/corpus'
+      path: '/corpus'
+      fullPath: '/corpus'
+      preLoaderRoute: typeof CorpusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/matrix': {
+      id: '/matrix'
+      path: '/matrix'
+      fullPath: '/matrix'
+      preLoaderRoute: typeof MatrixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rights': {
+      id: '/rights'
+      path: '/rights'
+      fullPath: '/rights'
+      preLoaderRoute: typeof RightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AmendmentsRoute: AmendmentsRoute,
+  AnalyzeRoute: AnalyzeRoute,
+  ArchitectureRoute: ArchitectureRoute,
+  CorpusRoute: CorpusRoute,
+  MatrixRoute: MatrixRoute,
+  RightsRoute: RightsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

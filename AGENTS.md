@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LexForge rules
+- Domain logic lives in src/lib/lexforge as pure functions (verifier, conflicts, pipeline, architecture, rights, amendment); UI only renders results — keeps rules testable in src/test/lexforge.test.ts.
+- Frontend only: state persists in localStorage via LexForgeProvider (store.tsx), read after hydration — brief forbids a backend.
+- Every quote must pass verifyClause (exact substring + existing id) before it supports a finding — no fabricated citations.
+- Architecture drafts come from fixed templates; conflicts touching a mandatory right never get a workaround — rights must not be weakened.

@@ -1,23 +1,66 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { NoCorpus, PageHeader } from "@/components/lexforge/Notices";
+import { useLexForge } from "@/lib/lexforge/store";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Command Center — LexForge" },
+      { name: "description", content: "Live counts of jurisdictions, documents, clauses, conflicts and evidence gaps." },
+      { property: "og:title", content: "Command Center — LexForge" },
+      { property: "og:description", content: "Cross-jurisdictional regulatory conflict resolver. No quote, no claim." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: CommandCenter,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Stat({ label, value, to }: { label: string; value: string | number; to: "/corpus" | "/matrix" | "/amendments" | "/analyze" }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Link to={to} className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-primary">
+      <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="mt-2 font-mono text-3xl font-semibold text-foreground group-hover:text-primary">{value}</div>
+    </Link>
+  );
+}
+
+function CommandCenter() {
+  const { corpus, analysis, amendments, hydrated } = useLexForge();
+  const jurisdictions = new Set(corpus.clauses.map((c) => c.jurisdiction)).size;
+  const gaps = analysis ? analysis.blocked.length + analysis.conflicts.filter((c) => c.status === "Insufficient evidence").length : 0;
+  const latest = amendments[0];
+  const fictional = corpus.clauses.some((c) => c.isFictional);
+
+  return (
+    <>
+      <PageHeader title="Command Center" intro="Counts below come straight from the loaded corpus and the latest analysis — nothing is estimated." fictional={fictional} />
+      {!hydrated ? <p role="status" className="text-sm text-muted-foreground">Loading saved workspace…</p> : null}
+      {corpus.clauses.length === 0 ? (
+        <NoCorpus />
+      ) : (
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          <Stat label="Jurisdictions" value={jurisdictions} to="/corpus" />
+          <Stat label="Documents" value={corpus.documents.length} to="/corpus" />
+          <Stat label="Tagged clauses" value={corpus.clauses.length} to="/corpus" />
+          <Stat label="Conflicts" value={analysis ? analysis.conflicts.length : "—"} to="/matrix" />
+          <Stat label="Evidence gaps" value={analysis ? gaps : "—"} to="/analyze" />
+          <Stat label="Latest amendment" value={latest ? `${latest.clauseId} (SIMULATED)` : "None"} to="/amendments" />
+        </div>
+      )}
+      {analysis ? (
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold">Conflict status breakdown</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+            {(["Conflict under stated scenario", "Potential", "Insufficient evidence"] as const).map((s) => (
+              <li key={s} className="flex items-center justify-between rounded-md border border-border bg-card px-4 py-3 text-sm">
+                <span>{s}</span>
+                <span className="font-mono font-semibold">{analysis.conflicts.filter((c) => c.status === s).length}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
   );
 }
