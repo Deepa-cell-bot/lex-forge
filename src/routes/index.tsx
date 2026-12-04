@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { FileText, Globe2, GitCompareArrows, ListChecks, SearchX, FlaskConical, type LucideIcon } from "lucide-react";
 import { NoCorpus, PageHeader } from "@/components/lexforge/Notices";
 import { Button } from "@/components/ui/button";
 import { SampleLoadFeedback } from "@/components/lexforge/SampleLoadFeedback";
@@ -18,11 +19,14 @@ export const Route = createFileRoute("/")({
   component: CommandCenter,
 });
 
-function Stat({ label, value, to }: { label: string; value: string | number; to: "/corpus" | "/matrix" | "/amendments" | "/analyze" }) {
+function Stat({ label, value, to, icon: Icon }: { label: string; value: string | number; to: "/corpus" | "/matrix" | "/amendments" | "/analyze"; icon: LucideIcon }) {
   return (
-    <Link to={to} className="group rounded-md border border-border bg-card p-5 transition-colors hover:border-primary">
-      <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
-      <div className="mt-2 font-mono text-3xl font-semibold text-foreground group-hover:text-primary">{value}</div>
+    <Link to={to} className="group flex min-w-0 flex-col rounded-md border border-border bg-card p-4 transition-colors hover:border-primary/70 hover:bg-accent/40 sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="min-w-0 truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</span>
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+      </div>
+      <div className="mt-3 break-words font-mono text-2xl font-semibold text-foreground group-hover:text-primary sm:text-3xl">{value}</div>
     </Link>
   );
 }
@@ -46,13 +50,13 @@ function CommandCenter() {
       {corpus.clauses.length === 0 ? (
         <NoCorpus />
       ) : (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          <Stat label="Jurisdictions" value={jurisdictions} to="/corpus" />
-          <Stat label="Documents" value={corpus.documents.length} to="/corpus" />
-          <Stat label="Tagged clauses" value={corpus.clauses.length} to="/corpus" />
-          <Stat label="Conflicts" value={analysis ? analysis.conflicts.length : "—"} to="/matrix" />
-          <Stat label="Evidence gaps" value={analysis ? gaps : "—"} to="/analyze" />
-          <Stat label="Latest amendment" value={latest ? `${latest.clauseId} (SIMULATED)` : "None"} to="/amendments" />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <Stat icon={Globe2} label="Jurisdictions" value={jurisdictions} to="/corpus" />
+          <Stat icon={FileText} label="Documents" value={corpus.documents.length} to="/corpus" />
+          <Stat icon={ListChecks} label="Tagged clauses" value={corpus.clauses.length} to="/corpus" />
+          <Stat icon={GitCompareArrows} label="Conflicts" value={analysis ? analysis.conflicts.length : "—"} to="/matrix" />
+          <Stat icon={SearchX} label="Evidence gaps" value={analysis ? gaps : "—"} to="/analyze" />
+          <Stat icon={FlaskConical} label="Latest amendment" value={latest ? `${latest.clauseId} (SIMULATED)` : "None"} to="/amendments" />
         </div>
       )}
       {analysis ? (

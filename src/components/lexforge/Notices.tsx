@@ -31,12 +31,12 @@ export function NoAnalysis() {
 
 export function PageHeader({ title, intro, fictional }: { title: string; intro: string; fictional?: boolean }) {
   return (
-    <header className="mb-6 border-b border-border pb-4">
+    <header className="mb-6 border-b border-border pb-5">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
         {fictional ? <FictionalLabel /> : null}
       </div>
-      <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{intro}</p>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{intro}</p>
     </header>
   );
 }

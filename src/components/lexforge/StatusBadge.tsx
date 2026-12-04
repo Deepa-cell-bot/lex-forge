@@ -21,7 +21,7 @@ export function toneFor(status: string): Tone {
 export function StatusBadge({ status, className }: { status: string; className?: string }) {
   const tone = toneFor(status);
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-xs font-medium", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-xs font-medium", tones[tone], className)}>
       <span aria-hidden="true">{icons[tone]}</span>
       {status}
     </span>
