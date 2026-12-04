@@ -18,8 +18,11 @@ https://screenshot-to-soul-5007.lovable.app
 ## Limitations
 Fictional demo data. Rule-based pipeline stages, not separate AI agents. Clauses must be tagged. Compliance-engineering draft, not legal advice.
 
-##screenshot
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f785210e-0750-4180-b340-1f98867c8eb8" /><img width="1366" height="768" alt="Screenshot 2026-12-04 12 38 58 PM" src="https://github.com/user-attachments/assets/71390b3c-8680-4d19-b587-3ddcf0ad3978" /># 
+##Screenshot
+
+<img width="1366" height="768" alt="Screenshot 2026-12-04 12 38 58 PM" src="https://github.com/user-attachments/assets/71390b3c-8680-4d19-b587-3ddcf0ad3978" /># 
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f785210e-0750-4180-b340-1f98867c8eb8" />#
 
 
 
