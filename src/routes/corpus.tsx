@@ -22,13 +22,14 @@ export const Route = createFileRoute("/corpus")({
 });
 
 function CorpusPage() {
-  const { corpus, setCorpus, resetSample, clearCorpus } = useLexForge();
+  const { corpus, setCorpus, resetSample, clearCorpus, hydrated } = useLexForge();
   const fictional = corpus.clauses.some((c) => c.isFictional);
   return (
     <>
       <PageHeader title="Corpus" intro="Only passages tagged here can be quoted. Every quote is checked against its source document on every run." fictional={fictional} />
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Button variant="secondary" onClick={resetSample}>Load fictional sample (Demoland, Testonia)</Button>
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <Button onClick={resetSample} disabled={!hydrated}>Load sample data</Button>
+        <span className="text-sm text-warning">FICTIONAL: Demoland &amp; Testonia</span>
         <Button variant="outline" onClick={clearCorpus}>Clear corpus</Button>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">

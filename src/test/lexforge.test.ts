@@ -4,7 +4,7 @@ import { proposeArchitecture } from "@/lib/lexforge/architecture";
 import { detectConflicts } from "@/lib/lexforge/conflicts";
 import { runPipeline } from "@/lib/lexforge/pipeline";
 import { guardRights } from "@/lib/lexforge/rights";
-import { sampleCorpus } from "@/lib/lexforge/sample-corpus";
+import { demoScenario, sampleCorpus } from "@/lib/lexforge/sample-corpus";
 import { defaultFeature } from "@/lib/lexforge/store";
 import type { Corpus } from "@/lib/lexforge/types";
 import { verifyClause } from "@/lib/lexforge/verifier";
@@ -12,6 +12,25 @@ import { verifyClause } from "@/lib/lexforge/verifier";
 const tamper = (id: string, text: string): Corpus => ({
   ...sampleCorpus,
   clauses: sampleCorpus.clauses.map((c) => (c.id === id ? { ...c, verbatimText: text } : c)),
+});
+
+describe("fictional demo", () => {
+  it("loads only the fictional countries Demoland and Testonia", () => {
+    expect(sampleCorpus.documents.map((d) => d.jurisdiction)).toEqual(["Demoland", "Testonia"]);
+    expect(sampleCorpus.documents.every((d) => d.isFictional)).toBe(true);
+    expect(sampleCorpus.clauses.every((c) => c.isFictional)).toBe(true);
+  });
+  it("includes the local storage requirement and conflicting auditor access", () => {
+    const result = runPipeline(sampleCorpus, demoScenario);
+    expect(result.evidence.find((c) => c.id === "DEM-4.1")?.action).toBe("store_locally");
+    expect(result.conflicts.find((c) => c.requiring.id === "TES-7" && c.prohibiting.id === "DEM-4.2")?.status).toBe("Conflict under stated scenario");
+  });
+  it("activates the erasure and retention conflict", () => {
+    expect(runPipeline(sampleCorpus, demoScenario).conflicts.find((c) => c.requiring.id === "DEM-9.3" && c.prohibiting.id === "TES-11")?.status).toBe("Conflict under stated scenario");
+  });
+  it("activates the breach notification and investigation hold conflict", () => {
+    expect(runPipeline(sampleCorpus, demoScenario).conflicts.find((c) => c.requiring.id === "DEM-12.1" && c.prohibiting.id === "TES-15.2")?.status).toBe("Conflict under stated scenario");
+  });
 });
 
 describe("verifier", () => {

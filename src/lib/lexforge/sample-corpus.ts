@@ -1,4 +1,4 @@
-import type { Clause, Corpus, LegalDocument } from "./types";
+import type { Clause, Corpus, Feature, LegalDocument } from "./types";
 
 /* FICTIONAL DEMONSTRATION DATA — Demoland and Testonia do not exist. No real law is quoted. */
 
@@ -49,3 +49,11 @@ export const sampleClauses: Clause[] = [
 ];
 
 export const sampleCorpus: Corpus = { documents: sampleDocuments, clauses: sampleClauses };
+
+export const demoScenario: Feature = {
+  description: "FICTIONAL DEMONSTRATION: A payments service stores Demoland user records locally while granting the Testonia Audit Office cross-border access. An erasure request occurs during retention, and a breach occurs during a law enforcement hold.",
+  jurisdictions: ["Demoland", "Testonia"],
+  dataTypes: ["financial_records", "personal_data"],
+  actions: ["store_locally", "transfer_cross_border", "delete", "notify_individuals", "notify_regulator"],
+  scenarioConditions: ["audit_request", "erasure_request", "retention_period_active", "breach_detected", "law_enforcement_hold"],
+};

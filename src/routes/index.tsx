@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { NoCorpus, PageHeader } from "@/components/lexforge/Notices";
+import { Button } from "@/components/ui/button";
 import { useLexForge } from "@/lib/lexforge/store";
 
 export const Route = createFileRoute("/")({
@@ -26,7 +27,7 @@ function Stat({ label, value, to }: { label: string; value: string | number; to:
 }
 
 function CommandCenter() {
-  const { corpus, analysis, amendments, hydrated } = useLexForge();
+  const { corpus, analysis, amendments, hydrated, resetSample } = useLexForge();
   const jurisdictions = new Set(corpus.clauses.map((c) => c.jurisdiction)).size;
   const gaps = analysis ? analysis.blocked.length + analysis.conflicts.filter((c) => c.status === "Insufficient evidence").length : 0;
   const latest = amendments[0];
@@ -35,6 +36,10 @@ function CommandCenter() {
   return (
     <>
       <PageHeader title="Command Center" intro="Counts below come straight from the loaded corpus and the latest analysis — nothing is estimated." fictional={fictional} />
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <Button onClick={resetSample} disabled={!hydrated}>Load sample data</Button>
+        <span className="text-sm text-warning">FICTIONAL: Demoland &amp; Testonia</span>
+      </div>
       {!hydrated ? <p role="status" className="text-sm text-muted-foreground">Loading saved workspace…</p> : null}
       {corpus.clauses.length === 0 ? (
         <NoCorpus />

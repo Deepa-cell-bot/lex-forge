@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { vocabulary } from "@/lib/lexforge/pipeline";
+import { demoScenario } from "@/lib/lexforge/sample-corpus";
 import { defaultFeature, useLexForge } from "@/lib/lexforge/store";
 import { featureSchema, type Feature } from "@/lib/lexforge/types";
 
@@ -63,6 +64,10 @@ function Analyze() {
   return (
     <>
       <PageHeader title="Analyze" intro="These are six rule-based pipeline stages, not separate AI agents. Each stage is a pure function you can audit." fictional={corpus.clauses.some((c) => c.isFictional)} />
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <Button variant="secondary" onClick={() => { setDraft(demoScenario); setErrors([]); }}>Load demo scenario</Button>
+        <span className="text-sm text-warning">FICTIONAL: Demoland &amp; Testonia</span>
+      </div>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <form onSubmit={submit} className="space-y-4" noValidate>
           <div className="space-y-1.5">

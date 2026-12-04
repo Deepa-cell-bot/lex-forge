@@ -34,3 +34,4 @@ use the editor.
 - Frontend only: state persists in localStorage via LexForgeProvider (store.tsx), read after hydration — brief forbids a backend.
 - Every quote must pass verifyClause (exact substring + existing id) before it supports a finding — no fabricated citations.
 - Architecture drafts come from fixed templates; conflicts touching a mandatory right never get a workaround — rights must not be weakened.
+- Keep the fictional demo feature beside the sample corpus and load it into the Analyze draft without running analysis; this keeps demo inputs testable and preserves explicit submission.
