@@ -1,26 +1,19 @@
-# lexforge
+# LexForge: No quote, no claim
 
-Implement exactly the screenshot and nothing else
+## Problem
+Companies working across regions face laws that can overlap or contradict each other.
 
-This project was built with [Lovable](https://lovable.dev).
+## Features
+- Conflict matrix with exact quoted evidence
+- Architecture and policy proposals for legal review
+- Simulated amendment re-evaluation
+- Mandatory rights guard
 
-**Live app**: https://screenshot-to-soul-5007.lovable.app
+## Tools
+Lovable, React, TypeScript, Vitest
 
-## Build with Lovable
+## Live link
+https://screenshot-to-soul-5007.lovable.app
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8b796826-0361-4e2d-b2b7-d30b16f11a06).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Limitations
+Fictional demo data. Rule-based pipeline stages, not separate AI agents. Clauses must be tagged. Compliance-engineering draft, not legal advice.
